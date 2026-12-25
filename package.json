@@ -1,0 +1,52 @@
+{
+  "name": "paseo-video-preview",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lazy inline video preview cards and native video/audio file players for Paseo, with desktop direct streaming and mobile 720p fMP4 transcoding.",
+  "license": "MIT",
+  "author": "ZhuLD1994",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZhuLD1994/paseo-video-preview.git"
+  },
+  "homepage": "https://github.com/ZhuLD1994/paseo-video-preview#readme",
+  "bugs": {
+    "url": "https://github.com/ZhuLD1994/paseo-video-preview/issues"
+  },
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "video",
+    "audio",
+    "ffmpeg",
+    "media-player"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/",
+    "assets/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test shared/path-extract.test.ts server/video-service.test.ts"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.22.0",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^20.9.0",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}

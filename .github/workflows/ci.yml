@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Run tests
+        run: npm test
+      - name: Audit client DOM usage
+        run: |
+          if grep -rnE "document\.|window\.|localStorage|navigator\.|className=|onClick=" --exclude="web.ts" client/; then
+            echo "Found forbidden DOM/HTML usage in client/ (outside web.ts)"
+            exit 1
+          fi
+      - name: Validate manifest and overview
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("paseo-plugin.json", "utf8"));
+            if (!manifest.id || !manifest.name || !manifest.description || !manifest.icon) {
+              throw new Error("Missing required manifest metadata");
+            }
+            if (!fs.existsSync(manifest.icon)) {
+              throw new Error("Missing icon file: " + manifest.icon);
+            }
+            for (const file of ["OVERVIEW.md", "OVERVIEW.zh-CN.md"]) {
+              const content = fs.readFileSync(file, "utf8");
+              if (/<!--|-->/.test(content)) throw new Error(file + " contains HTML comments");
+              if (/paseo plugin add|npm install|\bnpm i\b/i.test(content)) {
+                throw new Error(file + " contains forbidden install command");
+              }
+              if (content.includes("—")) throw new Error(file + " contains em dash");
+            }
+            console.log("Manifest and overview checks passed.");
+          '
