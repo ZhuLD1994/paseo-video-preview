@@ -10,6 +10,20 @@
 
 A [Paseo](https://paseo.sh) plugin providing **lazy inline video preview cards** in chat timelines and **native video & audio file-panel players** with desktop zero-transcode streaming and mobile 720p fMP4 playback.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshot-card-en.png" width="520" alt="Inline lazy video preview card">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-audio-en.png" width="600" alt="Native audio player panel">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-settings-en.png" width="680" alt="Video Preview settings">
+</p>
+
 ## Highlights
 
 - **Zero bytes until Play**: timeline cards and mobile file tabs probe metadata and extract a compact `<= 16 KB` JPEG thumbnail without downloading video bytes until tapped.
@@ -31,7 +45,7 @@ paseo plugin add git:ZhuLD1994/paseo-video-preview
 Or pin to a release tag:
 
 ```bash
-paseo plugin add git:ZhuLD1994/paseo-video-preview --ref v1.0.0
+paseo plugin add git:ZhuLD1994/paseo-video-preview --ref v1.0.1
 ```
 
 ### Install FFmpeg

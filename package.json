@@ -1,7 +1,7 @@
 {
   "name": "paseo-video-preview",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lazy inline video preview cards and native video/audio file players for Paseo, with desktop direct streaming and mobile 720p fMP4 transcoding.",
   "license": "MIT",
   "author": "ZhuLD1994",

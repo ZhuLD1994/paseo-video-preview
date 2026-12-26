@@ -10,6 +10,20 @@
 
 一个 [Paseo](https://paseo.sh) 插件，为聊天时间线提供**懒加载视频预览卡片**，并为本地视频与音频文件提供**专属播放器**，支持桌面端无转码原画直播与移动端 720p fMP4 流式播放。
 
+## 界面预览
+
+<p align="center">
+  <img src="assets/screenshot-card-zh-CN.png" width="520" alt="聊天内懒加载视频预览卡片">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-audio-zh-CN.png" width="600" alt="专属音频播放器面板">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-settings-zh-CN.png" width="680" alt="音视频预览设置">
+</p>
+
 ## 功能亮点
 
 - **未点击播放 0 流量**：聊天卡片与移动端文件面板仅探测元信息并提取不超过 `16 KB` 的 JPEG 缩略图，点击播放前不传输视频正文。
@@ -31,7 +45,7 @@ paseo plugin add git:ZhuLD1994/paseo-video-preview
 如需固定到发布版本：
 
 ```bash
-paseo plugin add git:ZhuLD1994/paseo-video-preview --ref v1.0.0
+paseo plugin add git:ZhuLD1994/paseo-video-preview --ref v1.0.1
 ```
 
 ### 安装 FFmpeg

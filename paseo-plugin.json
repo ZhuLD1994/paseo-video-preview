@@ -3,13 +3,23 @@
   "name": "Video Preview",
   "description": "Lazy inline video preview cards and native video/audio file players for Paseo, with desktop direct streaming and mobile 720p fMP4 transcoding.",
   "icon": "assets/icon.png",
+  "media": [
+    "assets/screenshot-card-en.png",
+    "assets/screenshot-audio-en.png",
+    "assets/screenshot-settings-en.png"
+  ],
   "requirements": {
     "paseo": ">=0.22.0"
   },
   "translations": {
     "zh-CN": {
       "name": "音视频预览",
-      "description": "为 Paseo 提供聊天内懒加载视频预览卡片与音视频文件播放器，支持桌面端原画直播与移动端 720p fMP4 流式转码。"
+      "description": "为 Paseo 提供聊天内懒加载视频预览卡片与音视频文件播放器，支持桌面端原画直播与移动端 720p fMP4 流式转码。",
+      "media": [
+        "assets/screenshot-card-zh-CN.png",
+        "assets/screenshot-audio-zh-CN.png",
+        "assets/screenshot-settings-zh-CN.png"
+      ]
     }
   }
 }
